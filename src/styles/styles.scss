@@ -113,6 +113,12 @@ html {
   max-width: 950px;
 }
 
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
 p {
   cursor: text;
 }

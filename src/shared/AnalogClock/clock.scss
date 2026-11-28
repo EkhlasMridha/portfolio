@@ -4,7 +4,9 @@
   flex-shrink: 0;
   padding: 2rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  box-sizing: content-box;
   position: absolute;
   top: -34px;
   left: 0px;
@@ -22,32 +24,65 @@
   }
 }
 
-.hand {
-  right: 49%;
+/* Twelve fine hour ticks, nothing else */
+.clock-ticks {
   position: absolute;
-  top: 49%;
-  border-radius: 6px;
-  transform-origin: 100%;
-  transform: rotate(90deg);
-  transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -0.6deg,
+    rgba(36, 36, 36, 0.5) 0 1.2deg,
+    transparent 1.2deg 30deg
+  );
+  -webkit-mask: radial-gradient(circle closest-side, transparent 90%, #000 91%);
+  mask: radial-gradient(circle closest-side, transparent 90%, #000 91%);
+}
+
+/* Hands pivot on the exact centre; sizes are % of the face so it scales */
+.hand {
+  position: absolute;
+  top: 50%;
+  border-radius: 4px;
+  will-change: transform;
 }
 
 .hand.hour {
-  width: 30%;
+  width: 26%;
+  left: 50%;
+  height: 4px;
+  margin-top: -2px;
+  transform-origin: 0 50%;
   z-index: 8;
-  height: 6px;
 }
 
 .hand.minute {
-  height: 4px;
+  width: 38%;
+  left: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  transform-origin: 0 50%;
   z-index: 10;
-  width: 40%;
 }
 
+/* Seconds hand keeps a short tail behind the pivot */
 .hand.seconds {
-  width: 45%;
-  height: 2px;
+  width: 46%;
+  left: 38%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  transform-origin: 26% 50%;
   z-index: 12;
+}
+
+@media screen and (max-width: 550px) {
+  .hand.hour {
+    height: 3px;
+    margin-top: -1.5px;
+  }
+  .hand.minute {
+    height: 2px;
+    margin-top: -1px;
+  }
 }
 
 .clock-glow {
@@ -62,8 +97,8 @@
 }
 
 .clock-center {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
   border-radius: 50%;
   position: absolute;

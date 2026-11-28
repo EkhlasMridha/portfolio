@@ -1,5 +1,6 @@
 import { ShimoolzIcon, ShimulMridhaIcon } from "../../icons/svg.custom";
 import { AnalogClock } from "../../shared/AnalogClock";
+import { DotField } from "../../shared/DotField";
 import "./Landing.scss";
 
 export const Landing = (props: any) => {
@@ -33,8 +34,10 @@ export const Landing = (props: any) => {
   return (
     <section
       key={"landing"}
+      id="home"
       className="landing-page primary-background primary-textcolor top-0 h-screen"
     >
+      <DotField />
       <div className="landing-content content-container padding-side-20">
         <div className="left-content primary-color" key={"lefcontent"}>
           <h1 className="greeting text-white">
@@ -47,7 +50,7 @@ export const Landing = (props: any) => {
             aria-describedby="heading"
           >
             <div className="text-container-shape designation-container">
-              <span className="designation">Web app developer</span>
+              <span className="designation">Software engineer</span>
             </div>
             <div className="animation-block"></div>
             <h1
@@ -58,28 +61,20 @@ export const Landing = (props: any) => {
               Shimul mridha
             </h1>
           </div>
+          <div className="landing-actions">
+            <a className="landing-btn landing-btn-primary" href="#works">
+              View my work
+            </a>
+            <a className="landing-btn landing-btn-ghost" href="#contact">
+              Get in touch
+            </a>
+          </div>
         </div>
         <div className="graphics-container justify-center" key={"graphics"}>
-          <div style={{ position: "relative" }}>
-            <div
-              style={{
-                height: 250,
-                width: 250,
-                borderRadius: "50%",
-                background: "#fff",
-              }}
-            />
-            <div
-              style={{
-                height: 230,
-                width: 230,
-                borderRadius: "50%",
-                position: "absolute",
-                bottom: 2,
-                right: 4,
-              }}
-              className="highlight-background"
-            />
+          <div className="avatar-stage">
+            <div className="avatar-ring" />
+            <div className="avatar-disc-white" />
+            <div className="avatar-disc-accent highlight-background" />
 
             <img
               src="./assets/images/my_avatar.png"
@@ -107,6 +102,10 @@ export const Landing = (props: any) => {
           <AnalogClock />
         </div>
       </div>
+      <a className="scroll-cue" href="#about" aria-label="Scroll to about">
+        <span>Scroll</span>
+        <i />
+      </a>
     </section>
   );
 };

@@ -39,12 +39,16 @@
           background: theme.$highlight-color;
         }
 
-        &:hover::after {
+        &:hover::after,
+        &.is-active::after {
           width: 100%;
         }
         &:not(:hover)::after {
           right: 0;
           left: auto;
+        }
+        &.is-active:not(:hover) .nav-item {
+          color: theme.$highlight-color;
         }
         a {
           text-decoration: none;

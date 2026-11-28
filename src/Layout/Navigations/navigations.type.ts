@@ -4,6 +4,7 @@ export interface NavigationItemProps extends HtmlHTMLAttributes<any> {
   label: ReactNode | string;
   key?: any;
   to?: string;
+  active?: boolean;
 }
 
 export type NavigationItemsProps = NavigationItemProps[];

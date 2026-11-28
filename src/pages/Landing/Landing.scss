@@ -50,6 +50,165 @@
   }
 }
 
+/* ====== modern touches ====== */
+
+/* Soft glow behind the avatar; the dots themselves are drawn by <DotField /> */
+.landing-page.primary-background {
+  background-image: radial-gradient(
+    circle at 78% 45%,
+    rgba(254, 202, 38, 0.14),
+    transparent 42%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Keep the content above the dot canvas */
+.landing-page .landing-content {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+  opacity: 0;
+  animation: mainFadeIn 1s ease forwards;
+  animation-delay: 2.2s;
+}
+
+.landing-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid #feca26;
+    outline-offset: 3px;
+  }
+}
+
+.landing-btn-primary {
+  background: #feca26;
+  color: #242424;
+  border: 1px solid #feca26;
+  &:hover {
+    background: #ffd95e;
+    border-color: #ffd95e;
+  }
+}
+
+.landing-btn-ghost {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  &:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.avatar-stage {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.avatar-disc-white {
+  height: 250px;
+  width: 250px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.avatar-disc-accent {
+  height: 230px;
+  width: 230px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  box-shadow: 0 0 60px 4px rgba(254, 202, 38, 0.35);
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  animation: ringSpin 60s linear infinite;
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-decoration: none;
+  opacity: 0;
+  animation: mainFadeIn 1s ease forwards;
+  animation-delay: 2.6s;
+
+  i {
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(#feca26, transparent);
+    animation: cueDrop 1.8s ease-in-out infinite;
+    transform-origin: top;
+  }
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+@keyframes cueDrop {
+  0% {
+    transform: scaleY(0);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@media screen and (max-width: 750px) {
+  .scroll-cue {
+    display: none;
+  }
+  .landing-actions {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-ring,
+  .scroll-cue i {
+    animation: none;
+  }
+}
+
 .shimoolz-sign {
   position: absolute;
   bottom: -51px;

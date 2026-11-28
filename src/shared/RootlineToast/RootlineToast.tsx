@@ -6,7 +6,7 @@ import { RootlineToastProps } from "./toast.type";
 export const RootlineToast = (props: RootlineToastProps) => {
   const { text, close, ...restProps } = props;
 
-  const componentRef = useRef<any>();
+  const componentRef = useRef<any>(null);
   const index = props?.id?.split("-")[1];
 
   return (

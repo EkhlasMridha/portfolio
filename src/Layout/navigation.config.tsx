@@ -4,6 +4,11 @@ export const getMenuItems = (props: any) => {
   var menuItems: NavigationItemsProps;
   return (menuItems = [
     {
+      label: "Home",
+      key: "home",
+      to: "home",
+    },
+    {
       label: "About",
       key: "about",
       to: "about",
