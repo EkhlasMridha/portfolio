@@ -1,7 +1,30 @@
+import type { MouseEvent } from "react";
 import { ShimoolzIcon, ShimulMridhaIcon } from "../../icons/svg.custom";
 import { AnalogClock } from "../../shared/AnalogClock";
 import { DotField } from "../../shared/DotField";
 import "./Landing.scss";
+
+/** Ripple from the click point, then flash the section being scrolled to. */
+const handleActionClick = (e: MouseEvent<HTMLAnchorElement>) => {
+  const btn = e.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 2;
+  const ripple = document.createElement("span");
+  ripple.className = "landing-btn-ripple";
+  ripple.style.width = ripple.style.height = `${size}px`;
+  ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+  ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+  btn.appendChild(ripple);
+  ripple.addEventListener("animationend", () => ripple.remove());
+
+  const target = document.querySelector(btn.getAttribute("href") || "");
+  if (target) {
+    target.classList.remove("section-flash");
+    void (target as HTMLElement).offsetWidth; // restart animation
+    target.classList.add("section-flash");
+    setTimeout(() => target.classList.remove("section-flash"), 1600);
+  }
+};
 
 export const Landing = (props: any) => {
   // const allTexts: string[] = ["Web Developer", "UI/UX Designer"];
@@ -62,10 +85,10 @@ export const Landing = (props: any) => {
             </h1>
           </div>
           <div className="landing-actions">
-            <a className="landing-btn landing-btn-primary" href="#works">
+            <a className="landing-btn landing-btn-primary" href="#works" onClick={handleActionClick}>
               View my work
             </a>
-            <a className="landing-btn landing-btn-ghost" href="#contact">
+            <a className="landing-btn landing-btn-ghost" href="#contact" onClick={handleActionClick}>
               Get in touch
             </a>
           </div>
