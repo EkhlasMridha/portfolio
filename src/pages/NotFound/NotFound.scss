@@ -1,0 +1,247 @@
+@use "../../styles/colors" as colors;
+
+.not-found {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: colors.$secondary-color;
+  text-align: center;
+  pointer-events: auto;
+  background-image: radial-gradient(
+    circle at 50% 42%,
+    rgba(254, 202, 38, 0.14),
+    transparent 45%
+  );
+
+  .nf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease,
+      transform 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+    &:active {
+      transform: scale(0.96);
+    }
+    &:focus-visible {
+      outline: 2px solid colors.$highlight-color;
+      outline-offset: 3px;
+    }
+  }
+  .nf-btn-primary {
+    background: colors.$highlight-color;
+    color: colors.$primary-color;
+    border: 1px solid colors.$highlight-color;
+    &:hover {
+      background: #ffd95e;
+      border-color: #ffd95e;
+    }
+  }
+  .nf-btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    &:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+  kbd {
+    font: inherit;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+    opacity: 0.6;
+  }
+}
+
+.nf-content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: nfRise 0.8s ease both;
+}
+
+.nf-request {
+  margin: 0 0 8px;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+
+  .nf-method {
+    color: colors.$highlight-color;
+  }
+  .nf-status {
+    color: colors.$error-color;
+  }
+}
+
+.nf-stage {
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.nf-code {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 18px);
+  line-height: 1;
+}
+
+.nf-digit {
+  font-size: clamp(110px, 24vw, 240px);
+  font-weight: 800;
+  color: colors.$highlight-color;
+  text-shadow: 0 0 60px rgba(254, 202, 38, 0.35);
+  animation: nfFloat 3.2s ease-in-out infinite alternate;
+
+  &:last-child {
+    animation-delay: 0.8s;
+  }
+}
+
+/* The "0" is an eye: white disc, dark pupil that tracks the cursor */
+.nf-eye {
+  --size: clamp(96px, 21vw, 210px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 0 0 clamp(6px, 1.2vw, 12px) colors.$highlight-color,
+    0 0 70px 6px rgba(254, 202, 38, 0.35);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+  }
+}
+
+.nf-pupil {
+  position: relative;
+  display: block;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background: colors.$primary-color;
+  transition: transform 0.12s ease-out;
+}
+
+.nf-glint {
+  position: absolute;
+  top: 16%;
+  left: 20%;
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.nf-lid {
+  position: absolute;
+  inset: 0;
+  background: colors.$highlight-color;
+  transform: translateY(-101%);
+  transition: transform 0.1s ease-in;
+}
+.nf-eye.is-blinking .nf-lid {
+  transform: translateY(0);
+}
+
+.nf-title {
+  margin: 28px 0 0;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.nf-quip {
+  margin: 10px 0 0;
+  min-height: 24px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  animation: nfFade 0.4s ease both;
+}
+
+.nf-secret {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: colors.$highlight-color;
+  animation: nfFade 0.4s ease both;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@keyframes nfRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes nfFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nfFloat {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-content,
+  .nf-digit,
+  .nf-quip,
+  .nf-secret {
+    animation: none;
+  }
+  .nf-stage,
+  .nf-pupil,
+  .nf-lid {
+    transition: none;
+  }
+}

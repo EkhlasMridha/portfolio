@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { PageLoader } from "./shared/PageLoader/PageLoader";
 
 const RootPage = lazy(() => import("./pages/RootPage"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 
 function App() {
   console.log("App");
@@ -11,6 +12,10 @@ function App() {
     {
       path: "/",
       element: <RootPage />,
+    },
+    {
+      path: "*",
+      element: <NotFound />,
     },
   ]);
 
